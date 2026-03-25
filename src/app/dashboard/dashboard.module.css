@@ -1,0 +1,418 @@
+.dashboardContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glass Card Base Styles */
+.glassCard {
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+}
+
+.cardHeader h2,
+.cardHeader h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.icon {
+    color: var(--primary-color);
+}
+
+.badge {
+    background: rgba(0, 210, 255, 0.1);
+    color: var(--primary-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.threatLevel {
+    background: rgba(255, 0, 127, 0.1);
+    color: var(--secondary-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+    animation: pulseThreat 2s infinite;
+}
+
+@keyframes pulseThreat {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Control Panel */
+.controlPanel {
+    background: var(--control-panel-bg);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.controlsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 2rem;
+    align-items: end;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.inputGroup label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.selectWrapper {
+    position: relative;
+}
+
+.selectWrapper::after {
+    content: "▼";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    pointer-events: none;
+    font-size: 0.8rem;
+}
+
+.select {
+    width: 100%;
+    appearance: none;
+    background: var(--input-bg);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+}
+
+.select option {
+    background: var(--bg-color);
+    color: var(--text-main);
+}
+
+.simulateBtn {
+    background: linear-gradient(90deg, var(--primary-color), #0099ff);
+    color: #000;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    height: 44px;
+    /* Matches input height */
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.simulateBtn:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.simulateBtn.generating {
+    background: rgba(0, 210, 255, 0.2);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    cursor: not-allowed;
+}
+
+/* Main Grid Layout */
+.mainGrid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+}
+
+/* Chart Section */
+.chartSection {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chartWrapper {
+    flex-grow: 1;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Scenario Section */
+.scenarioSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.scenarioContent {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: filter 0.3s ease;
+}
+
+.scenarioContent.blur {
+    filter: blur(4px);
+    opacity: 0.5;
+}
+
+.scenarioHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.scenarioTags {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tagSector,
+.tagAttack {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.tagSector {
+    background: rgba(0, 210, 255, 0.1);
+    color: var(--primary-color);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+}
+
+.tagAttack {
+    background: rgba(255, 0, 127, 0.1);
+    color: var(--secondary-color);
+    border: 1px solid rgba(255, 0, 127, 0.3);
+}
+
+.severity {
+    color: var(--danger);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.scenarioBody h4 {
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.scenarioBody p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.scenarioBody strong {
+    color: var(--text-main);
+}
+
+.exerciseBox {
+    background: rgba(255, 170, 0, 0.05);
+    border: 1px solid rgba(255, 170, 0, 0.2);
+    border-left: 3px solid var(--warning);
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 1.5rem;
+}
+
+.exerciseBox h5 {
+    color: var(--warning);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.exerciseBox ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.exerciseBox li {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.exerciseBox li::before {
+    content: "»";
+    position: absolute;
+    left: 0;
+    color: var(--warning);
+}
+
+.remedyBox {
+    background: rgba(0, 255, 170, 0.05);
+    border: 1px solid rgba(0, 255, 170, 0.2);
+    border-left: 3px solid var(--success);
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 1.5rem;
+}
+
+.remedyBox h5 {
+    color: var(--success);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.remedyBox ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.remedyBox li {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.remedyBox li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success);
+}
+
+.scanningOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 15, 30, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.scanningOverlay span {
+    color: var(--primary-color);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--primary-color);
+    z-index: 11;
+}
+
+.scannerLine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+    box-shadow: 0 0 15px 2px var(--primary-color);
+    animation: scanVertical 1s linear infinite;
+}
+
+@keyframes scanVertical {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+@media (max-width: 1024px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .controlsGrid {
+        grid-template-columns: 1fr;
+    }
+}

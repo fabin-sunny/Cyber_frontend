@@ -1,0 +1,35 @@
+.switcherBtn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--surface-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-main);
+}
+
+.switcherBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.iconSun {
+    color: #ffaa00;
+    font-size: 1.2rem;
+}
+
+.iconMoon {
+    color: #00d2ff;
+    font-size: 1.2rem;
+}
+
+.switcherPlaceholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}

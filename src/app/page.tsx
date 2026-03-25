@@ -1,64 +1,90 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import styles from "./login.module.css";
+import { FaLock, FaUserShield } from "react-icons/fa";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+
+export default function LoginPage() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    // Fake authentication delay
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 1500);
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={styles.container}>
+      <div className={styles.gridBackground}></div>
+      <div style={{ position: "absolute", top: "2rem", right: "2rem", zIndex: 10 }}>
+        <ThemeSwitcher />
+      </div>
+
+      <main className={styles.loginCard}>
+        <div className={styles.header}>
+          <div className={styles.iconWrapper}>
+            <FaUserShield className={styles.headerIcon} />
+          </div>
+          <h1 className={styles.title}>CyberSec</h1>
+          <p className={styles.subtitle}>Predictive Analytics & Exercise Tool</p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <form onSubmit={handleLogin} className={styles.form}>
+          <div className={styles.inputGroup}>
+            <label htmlFor="username">Operator ID</label>
+            <input
+              id="username"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter operator ID"
+              required
+              className={styles.input}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="password">Passkey</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter secure passkey"
+              required
+              className={styles.input}
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className={`${styles.button} ${isLoading ? styles.loading : ""}`}
           >
-            Documentation
-          </a>
+            {isLoading ? (
+              <span className={styles.spinner}></span>
+            ) : (
+              <>
+                <FaLock className={styles.btnIcon} />
+                Authenticate
+              </>
+            )}
+            <div className={styles.btnScanline}></div>
+          </button>
+        </form>
+
+        <div className={styles.footerInfo}>
+          <p>Secure connection established</p>
+          <p className={styles.statusOk}>● System Online</p>
         </div>
       </main>
     </div>
